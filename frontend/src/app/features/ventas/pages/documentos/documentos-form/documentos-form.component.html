@@ -1,0 +1,82 @@
+<div class="page">
+  <div class="card">
+    <h2>Nuevo Documento</h2>
+    <form #f="ngForm" (ngSubmit)="guardar (f.valid)">
+      
+      <label>Tipo *</label>
+      <select name="tipo" [(ngModel)]="modelo.tipo" required>
+        <option value="B">Boleta</option>
+        <option value="F">Factura</option>
+      </select>
+      <br />
+      <label>Fecha *</label>
+      <input name="fecha" type="date" [(ngModel)]="modelo.fecha" required />
+      <br />
+
+      <label>Cliente *</label>
+      <input 
+          type="text" 
+          placeholder="Mínimo 3 caracteres, luego selecciona..."
+          [formControl]="clienteTerm"
+          (focus)="clienteTerm.setValue(clienteTerm.value)"
+      />
+      <div *ngIf="modelo.cliente_id > 0 && clienteTerm.value" style="color: green; margin-bottom: 10px;">
+          Cliente Seleccionado: {{ clienteTerm.value }}
+      </div>
+      <div *ngIf="clienteTerm.value && clienteTerm.value.length >= 3 && clientesFiltrados.length" 
+          class="card autocomplete-box" style="padding: 10px; position: absolute; z-index: 10; width: 300px;">
+          <div *ngFor="let c of clientesFiltrados" 
+               (click)="seleccionarCliente(c.id!)" 
+               style="padding: 5px; cursor: pointer; border-bottom: 1px solid #eee;">
+              {{ c.nombre }} ({{ c.documento }})
+          </div>
+      </div>
+      <input name="cliente_id" type="hidden" [(ngModel)]="modelo.cliente_id" required />
+      <br />
+
+      <h3>Detalle</h3>
+      
+      <button type="button" class="btn-primary" (click)="agregarDetalle()">+ Agregar línea</button>
+      
+      <div class="table-responsive">
+        <table class="table" style="margin-top:8px;">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Precio Unitario</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of modelo.detalles; let i= index">
+              <td>
+                <select [name]="'producto_' + i" [ngModel]="d.producto_id"
+                (ngModelChange)="onProductoChange(i, $event)" required>
+                  <option [ngValue]="0">-- Seleccionar --</option>
+                  <option *ngFor="let p of productos" [ngValue]="p.id">{{
+                  p.nombre }}</option>
+                </select>
+              </td>
+              <td><input [name]="'cantidad_' + i" type="number" min ="1"
+              [(ngModel)]="d.cantidad" required/></td>
+              <td><input [name]="'precio_' + i" type="number" step ="0.01"
+              min ="0" [(ngModel)]="d.precio_unitario" required/></td>
+              <td>{{ subtotal(d) | number: '1.2-2' }}</td>
+              <td><button type="button" class="btn-danger"
+              (click)="quitarDetalle(i)">Quitar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Total: </strong>{{ total() | number: '1.2-2'}}</p>
+
+      <button type="submit" [disabled]="guardando">Guardar</button>
+      <button type="button" (click)="cancelar()">Cancelar</button>
+
+      <div *ngIf="error" class="state-error" style="margin-top:8px">{{ error }}</div>
+    </form>
+  </div>
+</div>

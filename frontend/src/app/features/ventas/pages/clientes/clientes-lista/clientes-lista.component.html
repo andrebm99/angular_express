@@ -1,0 +1,87 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Clientes</h2>
+    <button (click)="nuevo()">Nuevo Cliente</button>
+  </div>
+  
+  <div class="card">
+    <div class="search-controls">
+      <label for="search-term">Buscar:</label>
+      <input 
+        id="search-term"
+        type="text" 
+        placeholder="Mínimo 3 caracteres para búsqueda..."
+        [ngModel]="terminoBusqueda"
+        (ngModelChange)="onSearchChange($event)"
+      />
+      
+      <p *ngIf="terminoBusqueda.length > 0 && terminoBusqueda.length < 3" style="color: gray;">
+        Escribe al menos 3 caracteres para buscar.
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="state-message state-loading">Cargando...</div>
+  <div *ngIf="error" class="state-message state-error">{{ error }}</div>
+
+  <div class="card table-responsive">
+    <table class="table" *ngIf="!cargando && clientes.length">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Documento</th>
+          <th>Email</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of clientes">
+          <td>{{ c.id }}</td>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.documento }}</td>
+          <td>{{ c.email }}</td>
+          <td>
+            <button (click)="editar(c.id)">Editar</button>
+            <button (click)="eliminar(c.id)" class="btn-danger">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <p *ngIf="!cargando && !clientes.length && !terminoBusqueda">No hay clientes.</p>
+  <p *ngIf="!cargando && !clientes.length && terminoBusqueda">No se encontraron clientes para "{{ terminoBusqueda }}".</p>
+
+  <div class="card pagination-controls" *ngIf="totalPaginas > 1 && !cargando">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span>Página **{{ paginaActual }}** de **{{ totalPaginas }}** ({{ totalClientes }} resultados)</span>
+
+      <div>
+        <button 
+          (click)="cambiarPagina(paginaActual - 1)" 
+          [disabled]="paginaActual === 1">
+          Anterior
+        </button>
+        
+        <ng-container *ngFor="let p of [].constructor(totalPaginas); let i = index">
+          <button 
+            *ngIf="i + 1 === paginaActual || (i + 1 >= paginaActual - 2 && i + 1 <= paginaActual + 2)"
+            (click)="cambiarPagina(i + 1)" 
+            [disabled]="paginaActual === i + 1"
+            [class.active]="paginaActual === i + 1"
+            style="margin-right: 5px;"
+          >
+            {{ i + 1 }}
+          </button>
+        </ng-container>
+
+        <button 
+          (click)="cambiarPagina(paginaActual + 1)" 
+          [disabled]="paginaActual === totalPaginas">
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

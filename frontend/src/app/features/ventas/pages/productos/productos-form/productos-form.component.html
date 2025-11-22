@@ -1,0 +1,19 @@
+<div class="page">
+  <div class="card">
+    <h2>{{ titulo }}</h2>
+    <form #f="ngForm" (ngSubmit)="guardar(f.valid)">
+      <label>Nombre *</label><br />
+      <input name="nombre" [(ngModel)]="modelo.nombre" required />
+      <div *ngIf="f.submitted && !f.controls['nombre']?.valid" style="color:red">Requerido</div>
+      <br />
+      <label>Precio *</label><br />
+      <input type="number" step="0.01" name="precio" [(ngModel)]="modelo.precio" required />
+      <div *ngIf="f.submitted && !f.controls['precio']?.valid" style="color:red">Requerido</div>
+      <br /><br />
+      <button type="submit" [disabled]="guardando">Guardar</button>
+      <a routerLink="/productos">Cancelar</a>
+      <div *ngIf="guardando" class="state-message state-loading">Guardando...</div>
+      <div *ngIf="error" class="state-message state-error" style="margin-top:8px">{{ error }}</div>
+    </form>
+  </div>
+</div>

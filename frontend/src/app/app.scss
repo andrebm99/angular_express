@@ -1,0 +1,206 @@
+/* frontend/src/app/app.scss */
+
+/* VARIABLES DE DISEÑO (Simulación Tailwind) */
+$primary: #3b82f6; /* Blue-500 */
+$secondary: #10b981; /* Emerald-500 */
+$danger: #ef4444; /* Red-500 */
+$text-base: #1f2937; /* Gray-800 */
+$bg-light: #f9fafb; /* Gray-50 */
+$border-color: #e5e7eb; /* Gray-200 */
+$shadow-default: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+
+/* RESET y Tipografía Base */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif, Arial; /* Usando Inter o similar si está disponible */
+    background-color: $bg-light;
+    color: $text-base;
+    line-height: 1.5;
+}
+
+/* Navegación Principal */
+nav {
+    background-color: white;
+    box-shadow: $shadow-default;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    color: $text-base;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    
+    &:hover {
+        background-color: $border-color;
+    }
+}
+
+/* Contenedores y Estructura */
+.page {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: $shadow-default;
+    margin-bottom: 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+h2 {
+    color: $primary;
+    font-size: 1.75rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* --- Formulario y Elementos de Interacción --- */
+
+label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: $text-base;
+}
+
+input:not([type="checkbox"]), select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    
+    &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba($primary, 0.2);
+        outline: none;
+    }
+}
+
+/* --- Botones --- */
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 12px;
+    transition: all 0.2s;
+    
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+/* Botón Primario/Acción (Guardar/Nuevo) */
+button[type="submit"], .btn-primary {
+    background-color: $secondary; 
+    color: white;
+    
+    &:hover:not([disabled]) {
+        background-color: darken($secondary, 5%);
+    }
+}
+
+/* Botón Normal/Secundario */
+button:not([type="submit"]):not(.btn-danger) {
+    background-color: $primary;
+    color: white;
+
+    &:hover:not([disabled]) {
+        background-color: darken($primary, 5%);
+    }
+}
+
+/* Botón Peligro (Eliminar) */
+.btn-danger {
+    background-color: $danger;
+    color: white;
+
+    &:hover:not([disabled]) {
+        background-color: darken($danger, 5%);
+    }
+}
+
+/* Botón de Cancelar/Enlace */
+a:not([routerLink]) {
+    color: $primary;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+/* --- Tablas --- */
+
+.table {
+    width: 100%;
+    border-collapse: separate; /* Permite border-radius */
+    border-spacing: 0;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.table th {
+    background-color: #e2e8f0; /* Gray-200 */
+    color: $text-base;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid $primary;
+}
+
+.table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid $border-color;
+    background-color: white;
+}
+
+.table tr:hover td {
+    background-color: #f1f5f9; /* Blue-Gray-100 */
+}
+
+/* Aplica estilos de peligro a los botones eliminar */
+.table button:last-child {
+    @extend .btn-danger;
+    margin-right: 0;
+}
+
+/* --- Mensajes de Estado --- */
+
+.state-message {
+    padding: 12px;
+    margin: 16px 0;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.state-loading {
+    background-color: #eff6ff; /* Blue-50 */
+    color: $primary;
+    border-color: #bfdbfe; /* Blue-200 */
+}
+
+.state-error {
+    background-color: #fef2f2; /* Red-50 */
+    color: $danger;
+    border-color: #fecaca; /* Red-200 */
+}

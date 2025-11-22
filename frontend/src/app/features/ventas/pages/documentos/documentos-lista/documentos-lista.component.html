@@ -1,0 +1,90 @@
+<div class="page">
+  <div class="page-header">
+    <h2 class="page-title">Documentos</h2>
+    <a routerLink="/documentos/nuevo" class="btn-primary">
+      Nuevo Documento
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="search-controls">
+      <label for="search-term">Buscar:</label>
+      <input 
+        id="search-term"
+        type="text" 
+        placeholder="Mínimo 3 caracteres para búsqueda..."
+        [ngModel]="terminoBusqueda"
+        (ngModelChange)="onSearchChange($event)"
+      />
+      
+      <p *ngIf="terminoBusqueda.length > 0 && terminoBusqueda.length < 3" style="color: gray;">
+        Escribe al menos 3 caracteres para buscar.
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="state-message state-loading">Cargando...</div>
+  <div *ngIf="error" class="state-message state-error">{{ error }}</div>
+
+  <div class="card table-responsive" *ngIf="!cargando && documentos.length">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Fecha</th>
+          <th>Cliente</th>
+          <th style="text-align: right;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of documentos">
+          <td>{{ d.id }}</td>
+          <td>{{ d.tipo === 'B' ? 'Boleta' : 'Factura' }}</td>
+          <td>{{ d.fecha | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ d.cliente_nombre }}</td>
+          <td style="text-align: right;">{{ d.total_documento | number: '1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <p *ngIf="!cargando && !documentos.length && !terminoBusqueda" class="state-message text-muted">
+    No hay documentos.
+  </p>
+  <p *ngIf="!cargando && !documentos.length && terminoBusqueda" class="state-message text-muted">
+    No se encontraron documentos para "{{ terminoBusqueda }}".
+  </p>
+  
+  <div class="card pagination-controls" *ngIf="totalPaginas > 1 && !cargando">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span>Página **{{ paginaActual }}** de **{{ totalPaginas }}** ({{ totalDocumentos }} resultados)</span>
+
+      <div>
+        <button 
+          (click)="cambiarPagina(paginaActual - 1)" 
+          [disabled]="paginaActual === 1">
+          Anterior
+        </button>
+        
+        <ng-container *ngFor="let p of [].constructor(totalPaginas); let i = index">
+          <button 
+            *ngIf="i + 1 === paginaActual || (i + 1 >= paginaActual - 2 && i + 1 <= paginaActual + 2)"
+            (click)="cambiarPagina(i + 1)" 
+            [disabled]="paginaActual === i + 1"
+            [class.active]="paginaActual === i + 1"
+            style="margin-right: 5px;"
+          >
+            {{ i + 1 }}
+          </button>
+        </ng-container>
+
+        <button 
+          (click)="cambiarPagina(paginaActual + 1)" 
+          [disabled]="paginaActual === totalPaginas">
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
